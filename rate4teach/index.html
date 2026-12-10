@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rate4teach — Hodnocení učitelů</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="r4t-wrap">
+    <div class="r4t-top-nav">
+      <a href="../" class="r4t-back-link">← Zpět na hlavní stránku</a>
+      <span class="r4t-pill-tag">1 zařízení = 1 hlas</span>
+    </div>
+
+    <header class="r4t-hero">
+      <div class="r4t-badge">RATE4TEACH</div>
+      <h1 class="r4t-title">Ohodnoť učitele</h1>
+      <p class="r4t-sub">
+        Klikni na 1 až 5 hvězdiček. Každý má u každého učitele přesně jeden hlas –
+        když si to rozmyslíš, hvězdičky můžeš kdykoli změnit. Tak schválně koho nesnáší škola nejvíc :D
+      </p>
+      <div class="r4t-stats-bar">
+        <span class="r4t-chip" id="r4tTotalTeachers">56 učitelů</span>
+        <span class="r4t-chip" id="r4tMyVotedCount">Tvých hlasů: 0 / 56</span>
+        <span class="r4t-chip" id="r4tAllVotesCount">Celkem hlasů: 0</span>
+      </div>
+    </header>
+
+    <div class="r4t-toolbar">
+      <input
+        id="r4tSearch"
+        class="r4t-input"
+        type="text"
+        placeholder="Najdi učitele podle jména..."
+        autocomplete="off"
+      />
+      <select id="r4tSort" class="r4t-select">
+        <option value="name">Řazení: A–Z</option>
+        <option value="avg-desc">Nejvyšší průměr ★</option>
+        <option value="avg-asc">Nejnižší průměr ★</option>
+        <option value="votes-desc">Nejvíce hlasů</option>
+        <option value="my-desc">Moje hodnocení (5 → 1)</option>
+      </select>
+      <button type="button" id="r4tClearFilter" class="r4t-btn-ghost">Reset</button>
+    </div>
+
+    <main id="r4tList" class="r4t-list"></main>
+  </div>
+
+  <div id="r4tToast" class="r4t-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
