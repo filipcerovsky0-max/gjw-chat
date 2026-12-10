@@ -37,6 +37,10 @@
   }
   </script>
 
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -480,6 +484,16 @@
       let store = readStore();
       let animData = null;
       let scrollObserver = null;
+      let dbRef = null;
+
+      try {
+        const app = firebase.apps && firebase.apps.length
+          ? firebase.app()
+          : firebase.initializeApp({ databaseURL: "https://gjw-chat-default-rtdb.europe-west1.firebasedatabase.app" });
+        dbRef = firebase.database(app).ref("rate4teach/scores");
+      } catch (_) {
+        dbRef = null;
+      }
 
       function setupScrollObserver() {
         if (scrollObserver) scrollObserver.disconnect();
@@ -540,6 +554,10 @@
         const existed = Boolean(store[id][deviceId]);
         store[id][deviceId] = score;
         writeStore(store);
+
+        if (dbRef) {
+          dbRef.child(`${id}/${deviceId}`).set(score).catch(() => {});
+        }
 
         animData = { id, upTo: score, at: Date.now() };
         render(true);
@@ -633,6 +651,19 @@
       }
 
       render(false);
+
+      if (dbRef) {
+        dbRef.on("value", (snapshot) => {
+          const remote = snapshot.val() || {};
+          const merged = { ...store };
+          Object.keys(remote).forEach((teacherId) => {
+            merged[teacherId] = { ...(merged[teacherId] || {}), ...(remote[teacherId] || {}) };
+          });
+          store = merged;
+          writeStore(store);
+          render(true);
+        });
+      }
     })();
   </script>
 </body>
