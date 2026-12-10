@@ -14,11 +14,8 @@
     body {
       min-height: 100vh;
       font-family: "Papyrus", "Apple Chancery", fantasy, serif;
-      color: #2f261d;
-      background:
-        radial-gradient(circle at 12% 4%, rgba(217, 179, 130, 0.28) 0%, transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(188, 152, 110, 0.22) 0%, transparent 40%),
-        #f4ede1;
+      color: #111111;
+      background: #ffffff;
       padding: 24px 16px 84px;
     }
 
@@ -43,67 +40,76 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      color: #2f261d;
-      font-weight: 700;
+      color: #111111;
+      font-weight: 800;
       font-size: 0.96rem;
       padding: 8px 16px;
-      border-radius: 12px;
-      background: #fffcf5;
-      border: 1.5px solid #d8cbb8;
-      box-shadow: 0 2px 6px rgba(61, 47, 30, 0.06);
-      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+      border-radius: 14px;
+      background: #ffea00;
+      border: 2.5px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
     .back-link:hover {
-      background: #fbf4e6;
-      border-color: #b59e80;
-      transform: translateX(-3px);
+      background: #00f5d4;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #111111;
+    }
+
+    .back-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #111111;
     }
 
     .page-head {
-      background: #fffcf5;
-      border: 1.5px solid #d8cbb8;
-      border-radius: 20px;
+      background: #ff2a85;
+      color: #ffffff;
+      border: 3px solid #111111;
+      border-radius: 22px;
       padding: 22px 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(61, 47, 30, 0.06);
+      margin-bottom: 20px;
+      box-shadow: 6px 6px 0 #111111;
     }
 
     .page-head h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #2b2118;
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: #ffea00;
+      text-shadow: 2px 2px 0 #111111;
       letter-spacing: 0.01em;
     }
 
     .page-head p {
       margin-top: 6px;
-      color: #5c4d3c;
-      font-size: 0.98rem;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
       line-height: 1.45;
     }
 
     .list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 13px;
     }
 
     .card {
-      background: #fffcf5;
-      border: 1.5px solid #dfd3c2;
-      border-radius: 16px;
+      background: #ffffff;
+      border: 2.5px solid #111111;
+      border-left: 10px solid var(--card-pop, #ffea00);
+      border-radius: 18px;
       padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 2px 8px rgba(61, 47, 30, 0.05);
+      box-shadow: 4px 4px 0 #111111;
       opacity: 0;
       transform: translateY(10px);
-      animation: cardSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      animation: cardSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     @keyframes cardSlideIn {
@@ -114,21 +120,21 @@
     }
 
     .card:hover {
-      transform: translateY(-2px);
-      background: #fffaf0;
-      box-shadow: 0 8px 18px rgba(61, 47, 30, 0.09);
-      border-color: #c2ae93;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #111111;
+      background: #fffef0;
     }
 
     .teacher-name {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #2b2118;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111111;
     }
 
     .vote-note {
-      font-size: 0.82rem;
-      color: #756452;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #444444;
       margin-top: 2px;
     }
 
@@ -149,9 +155,9 @@
       border: none;
       cursor: pointer;
       font-family: system-ui, sans-serif;
-      font-size: 1.92rem;
+      font-size: 1.95rem;
       line-height: 1;
-      color: #dfd7ca;
+      color: #d4d4d8;
       padding: 2px 3px;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.14s ease;
     }
@@ -166,7 +172,7 @@
 
     .star.on {
       color: #facc15;
-      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.58);
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.65);
     }
 
     .star.anim {
@@ -190,24 +196,25 @@
     }
 
     .avg {
-      min-width: 108px;
+      min-width: 110px;
       text-align: right;
-      background: #f7eedc;
-      border: 1.5px solid #e4d2b4;
-      border-radius: 12px;
+      background: #00f5d4;
+      border: 2px solid #111111;
+      border-radius: 13px;
       padding: 7px 12px;
+      box-shadow: 2px 2px 0 #111111;
     }
 
     .avg-score {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #9a4e12;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #111111;
     }
 
     .avg-sub {
       font-size: 0.78rem;
-      color: #6e5d4b;
-      font-weight: 600;
+      color: #111111;
+      font-weight: 700;
     }
 
     .notice {
@@ -215,15 +222,16 @@
       bottom: 20px;
       left: 50%;
       transform: translate(-50%, 16px);
-      background: #2f261d;
-      color: #fffaf0;
+      background: #ffea00;
+      color: #111111;
+      border: 2.5px solid #111111;
       padding: 9px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
       opacity: 0;
       pointer-events: none;
-      box-shadow: 0 8px 20px rgba(47, 38, 29, 0.25);
+      box-shadow: 4px 4px 0 #111111;
       transition: opacity 0.18s ease, transform 0.22s ease;
       z-index: 100;
     }
@@ -237,12 +245,12 @@
 <body>
   <div class="wrap">
     <div class="top-bar">
-      <a href="https://gjwprostejov.com" class="back-link">← Zpět na gjwprostejov.com</a>
+      <a href="https://gjwprostejov.com" class="back-link">← Zpět na main page</a>
     </div>
 
     <div class="page-head">
       <h1>Rate4Teach</h1>
-      <p>1 až 5 hvězdiček u každého učitele. Každé zařízení má 1 hlas, dá se kdykoli změnit a zůstane tu i příště.</p>
+      <p>1 až 5 hvězdiček u každého učitele. Každý má 1 hlas, dá se kdykoli změnit a zůstane tu i příště! Tak schválně koho GJW nesnáší :D</p>
     </div>
 
     <div id="list" class="list"></div>
@@ -338,9 +346,24 @@
         "Volek Robert"
       ];
 
+      const POP_COLORS = ["#ff2a85", "#00f5d4", "#ffea00", "#7b2cbf", "#ff6d00", "#38b000"];
+
+      const FUNNY_NOTES = {
+        1: "Tvoje volba: 1 ★ (auvajs)",
+        2: "Tvoje volba: 2 ★ (no jako...)",
+        3: "Tvoje volba: 3 ★ (klasika)",
+        4: "Tvoje volba: 4 ★ (hodně solidní)",
+        5: "Tvoje volba: 5 ★ (absolutní top!)"
+      };
+
       const teachers = RAW.map((r, idx) => {
         const name = cleanName(r);
-        return { id: slug(name), name, delay: Math.min(idx * 15, 420) };
+        return {
+          id: slug(name),
+          name,
+          color: POP_COLORS[idx % POP_COLORS.length],
+          delay: Math.min(idx * 15, 420)
+        };
       });
 
       function getDeviceId() {
@@ -429,6 +452,7 @@
 
           const card = document.createElement("div");
           card.className = "card";
+          card.style.setProperty("--card-pop", t.color);
           if (skipSlide) {
             card.style.opacity = "1";
             card.style.transform = "none";
@@ -440,7 +464,7 @@
           const left = document.createElement("div");
           left.innerHTML = `
             <div class="teacher-name">${t.name}</div>
-            <div class="vote-note">${mine ? `Tvoje volba: ${mine} ★` : "Zatím nehodnoceno"}</div>
+            <div class="vote-note">${mine ? FUNNY_NOTES[mine] : "Zatím nehodnoceno — klikni na hvězdy!"}</div>
           `;
 
           const controls = document.createElement("div");
